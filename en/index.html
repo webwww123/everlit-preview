@@ -135,7 +135,7 @@ section.block{padding:170px 0 0}
   clip-path:inset(0 calc((1 - var(--p,0)) * 7vw) round calc((1 - var(--p,0)) * 32px + 2px))}
 .art .im{position:absolute;inset:0;transform:scale(calc(1.14 - var(--p,0) * .14));will-change:transform}
 .art img{width:100%;height:100%;object-fit:cover}
-.art.wide img{object-position:50% 62%}
+.art.wide img{object-position:50% 50%}
 
 /* bento */
 .bento{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
@@ -233,31 +233,6 @@ pre .c{color:#7C8AA8;font-style:italic}pre .k{color:#F0B86A}pre .s{color:#A8D5BA
 .closing .glowfield{position:absolute;z-index:1;width:46vw;height:46vw;margin:-23vw 0 0 -23vw;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,140,.32),rgba(255,214,140,0));opacity:0;transform:scale(.6);transition:opacity 2.4s ease 1.2s,transform 3s var(--ease-out) 1.2s;pointer-events:none;mix-blend-mode:screen}
 .closing.in .glowfield{opacity:1;transform:none}
 
-/* ridge dividers */
-.ridge{position:relative;height:max(150px,15vw);margin-top:120px;pointer-events:none;overflow:hidden}
-.ridge+section.block{padding-top:70px}
-.ridge svg{display:block;width:100%;height:100%}
-.ridge .ln,.ridge .refl>path,.ridge .rb,.ridge .lh-refl{fill:none}
-.ridge .ln{stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:url(#pencil)}
-.ridge.in .ln{transition:stroke-dashoffset 2.6s cubic-bezier(.45,.05,.2,1) var(--dd,0s);stroke-dashoffset:0}
-.ridge .wash{opacity:0;filter:url(#grain);transition:opacity 2.2s ease var(--wd,1s)}
-.ridge .refl{opacity:0;transition:opacity 2s ease 1.8s}
-.ridge .lh{opacity:0;transition:opacity 1.2s ease 1.9s}
-.ridge .rbirds{opacity:0;transition:opacity 1.5s ease 1.2s}
-.ridge.in .wash,.ridge.in .refl,.ridge.in .lh,.ridge.in .rbirds{opacity:1}
-.ridge .glow,.ridge .lh-refl,.ridge .rb{transform-box:fill-box;transform-origin:center}
-.ridge .glow{opacity:0}
-.ridge.in .glow{animation:lamp 4.2s ease-in-out 2.4s infinite}
-.ridge .lh-refl{stroke:#E2A04A;stroke-width:1.6;stroke-linecap:round;opacity:0}
-.ridge.in .lh-refl{animation:shimmer 3.4s ease-in-out 2.6s infinite}
-@keyframes shimmer{0%,100%{opacity:.35;transform:scaleX(.7)}50%{opacity:.85;transform:scaleX(1.1)}}
-.ridge .rb{stroke:#2D3A52;stroke-width:1.25;stroke-linecap:round;opacity:.62;animation:flap 1.2s ease-in-out infinite}
-.ridge .rb:nth-child(2){animation-duration:1.05s;animation-delay:-.4s}.ridge .rb:nth-child(3){animation-duration:1.35s;animation-delay:-.8s}
-.ridge .pl-b{transform:translateX(calc(var(--t,0) * 34px))}
-.ridge .pl-m{transform:translateX(calc(var(--t,0) * 12px))}
-.ridge .pl-f{transform:translateX(calc(var(--t,0) * -18px))}
-.ridge .rbirds{transform:translate(calc(var(--t,0) * -80px),calc(var(--t,0) * 14px))}
-
 /* footer */
 footer{position:relative;background:#E8E8E0;padding:44px 0 40px;font-size:13px;color:var(--muted)}
 .foot-top{display:flex;align-items:center;gap:34px;flex-wrap:wrap}
@@ -268,7 +243,7 @@ footer{position:relative;background:#E8E8E0;padding:44px 0 40px;font-size:13px;c
 .status{display:inline-flex;align-items:center;gap:8px}
 .status i{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px rgba(226,160,74,.2);animation:lamp 3.6s ease-in-out infinite}
 
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ch,.fade,.rv,pre .l{opacity:1!important;transform:none!important;filter:none!important}.draw path,.ridge .ln{stroke-dashoffset:0!important}.ridge .wash,.ridge .refl,.ridge .lh,.ridge .rbirds,.ridge .glow,.closing .lamp,.closing .glowfield{opacity:1!important}.art,.stage{clip-path:none!important}.art .im,.stage .im{transform:none!important}.media{transform:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ch,.fade,.rv,pre .l{opacity:1!important;transform:none!important;filter:none!important}.draw path{stroke-dashoffset:0!important}.closing .lamp,.closing .glowfield{opacity:1!important}.art,.stage{clip-path:none!important}.art .im,.stage .im{transform:none!important}.media{transform:none!important}}
 
 @media (max-width:1000px){
   .plans{grid-template-columns:repeat(2,1fr)}
@@ -283,7 +258,7 @@ footer{position:relative;background:#E8E8E0;padding:44px 0 40px;font-size:13px;c
   .tile b{margin-top:26px}
   section.block{padding-top:120px}
   .art{height:56vh;min-height:340px;margin-top:44px;clip-path:inset(0 calc((1 - var(--p,0)) * 5vw) round calc((1 - var(--p,0)) * 22px + 2px))}
-  .art.wide img{object-position:56% 62%}
+  .art.wide img{object-position:80% 50%}
   .stage{height:auto;min-height:0;padding:56px 0;clip-path:none}
   .stage .im{transform:none}
   .term{position:relative;left:auto;top:auto;transform:none;margin:0 auto;width:calc(100% - 28px)}
@@ -291,10 +266,7 @@ footer{position:relative;background:#E8E8E0;padding:44px 0 40px;font-size:13px;c
   .birds{top:62%;height:8%}
   .birds .bird:nth-child(n+3){display:none}
   .mist.m3{width:120vw;left:-10vw}
-  .ridge{margin-top:80px}
-  .ridge+section.block{padding-top:44px}
   .closing{margin-top:120px}
-  .closing .im img{object-position:64% 100%}
 }
 @media (max-width:560px){
   .plans{grid-template-columns:1fr}
@@ -314,19 +286,6 @@ footer{position:relative;background:#E8E8E0;padding:44px 0 40px;font-size:13px;c
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <filter id="pencil" x="-10%" y="-30%" width="120%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/></filter>
-    <pattern id="hatchTeal" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="4.6" stroke="#3E8A7B" stroke-opacity=".46" stroke-width="1.1"/></pattern>
-    <pattern id="hatchIndigo" width="5.2" height="5.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-56)"><line x1="0" y1="0" x2="0" y2="5.2" stroke="#34508A" stroke-opacity=".26" stroke-width="1"/></pattern>
-    <linearGradient id="fadeGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <mask id="fadeDown" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#fadeGrad)"/></mask>
-    <linearGradient id="gIndigo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34508A" stop-opacity=".42"/><stop offset=".6" stop-color="#5B76A8" stop-opacity=".12"/><stop offset="1" stop-color="#5B76A8" stop-opacity=".02"/></linearGradient>
-    <linearGradient id="gMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B7590" stop-opacity=".44"/><stop offset=".7" stop-color="#5E93A0" stop-opacity=".14"/><stop offset="1" stop-color="#5E93A0" stop-opacity=".03"/></linearGradient>
-    <linearGradient id="gTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E8A7B" stop-opacity=".64"/><stop offset=".7" stop-color="#6FB09C" stop-opacity=".26"/><stop offset="1" stop-color="#6FB09C" stop-opacity=".06"/></linearGradient>
-    <linearGradient id="gReflMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F6F8E" stop-opacity=".02"/><stop offset="1" stop-color="#3F6F8E" stop-opacity=".2"/></linearGradient>
-    <linearGradient id="gReflTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E8A7B" stop-opacity=".06"/><stop offset="1" stop-color="#3E8A7B" stop-opacity=".3"/></linearGradient>
-    <pattern id="stripeP" width="1640" height="6.4" patternUnits="userSpaceOnUse" x="-20"><path d="M0 2.2h1640" stroke="#fff" stroke-width="3.6"/></pattern>
-    <mask id="stripes" maskUnits="userSpaceOnUse" x="-20" y="170" width="1640" height="80"><rect x="-20" y="170" width="1640" height="80" fill="url(#stripeP)"/></mask>
-    <radialGradient id="lampGlow"><stop offset="0" stop-color="#FFD58A" stop-opacity=".95"/><stop offset=".4" stop-color="#F2B25A" stop-opacity=".35"/><stop offset="1" stop-color="#F2B25A" stop-opacity="0"/></radialGradient>
-    <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.32" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
   </defs>
 </svg>
 
@@ -390,7 +349,7 @@ footer{position:relative;background:#E8E8E0;padding:44px 0 40px;font-size:13px;c
     <h2 class="h2 rv"><span class="ln">Built for production.</span><span class="ln">Not for demos.</span></h2>
     <p class="sub rv d1">From one refactor to a thousand runs a day.</p>
   </div>
-  <div class="art wide" aria-hidden="true"><div class="im"><img src="../assets/art/routes-1600.webp" srcset="../assets/art/routes-1600.webp 1600w, ../assets/art/routes-2800.webp 2800w, ../assets/art/routes-4000.webp 4000w" sizes="100vw" alt="" width="6336" height="2688" loading="lazy" decoding="async" data-lamp="878,488" data-basis="1400,593"><span class="lamp sm"></span></div></div>
+  <div class="art wide" aria-hidden="true"><div class="im"><img src="../assets/art/flow-1600.webp" srcset="../assets/art/flow-1600.webp 1600w, ../assets/art/flow-2800.webp 2800w, ../assets/art/flow-4000.webp 4000w" sizes="100vw" alt="" width="6336" height="2688" loading="lazy" decoding="async" data-lamp="1044,295" data-basis="1400,594"><span class="lamp sm"></span></div></div>
   <div class="wrap">
     <div class="bento">
       <div class="tile rv"><div class="ico draw"><svg viewBox="0 0 64 64"><path pathLength="1" d="M36.5 7.5 17 35.2h13.6L26.6 56.6 47.4 27.4H33.2z"/><path class="acc" pathLength="1" style="--dd:.9s" d="M49 11.5c2.6 1.3 4.6 3.3 5.9 5.9M52.6 8.3c3.6 1.8 6.4 4.6 8.1 8.2"/></svg></div><b>Low latency in China.</b><span>Direct routes. No proxy required.</span></div>
@@ -400,7 +359,6 @@ footer{position:relative;background:#E8E8E0;padding:44px 0 40px;font-size:13px;c
   </div>
 </section>
 
-<div class="ridge" data-v="a"></div>
 <section class="block" id="models">
   <div class="wrap">
     <div class="head">
@@ -425,7 +383,7 @@ footer{position:relative;background:#E8E8E0;padding:44px 0 40px;font-size:13px;c
     <div class="endpoint rv d2"><span class="k">BASE URL</span><code>https://api.example.com/v1</code><button data-copy="https://api.example.com/v1" aria-label="Copy URL"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8.5" height="8.5" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.2A1.7 1.7 0 0 0 9 2.5H4.2A1.7 1.7 0 0 0 2.5 4.2V9c0 .6.3 1.2.8 1.5" stroke="currentColor" stroke-width="1.3"/></svg></button></div>
   </div>
   <div class="stage" id="stage">
-    <div class="im" aria-hidden="true"><img src="../assets/art/terrace-1600.webp" srcset="../assets/art/terrace-1600.webp 1600w, ../assets/art/terrace-2800.webp 2800w" sizes="100vw" alt="" width="5504" height="3072" loading="lazy" decoding="async"></div>
+    <div class="im" aria-hidden="true"><img src="../assets/art/backdrop-1600.webp" srcset="../assets/art/backdrop-1600.webp 1600w, ../assets/art/backdrop-2800.webp 2800w" sizes="100vw" alt="" width="5504" height="3072" loading="lazy" decoding="async"></div>
     <div class="term" id="term">
       <div class="term-head">
         <div class="tabs" role="tablist">
@@ -479,7 +437,6 @@ stream <span class="p">=</span> client<span class="p">.</span>chat<span class="p
   </div>
 </section>
 
-<div class="ridge" data-v="c"></div>
 <section class="block" id="pricing">
   <div class="wrap">
     <div class="head">
@@ -500,7 +457,7 @@ stream <span class="p">=</span> client<span class="p">.</span>chat<span class="p
 </section>
 
 <section class="closing" id="closing">
-  <div class="im" aria-hidden="true"><img src="../assets/art/lighthouse-1600.webp" srcset="../assets/art/lighthouse-1600.webp 1600w, ../assets/art/lighthouse-2800.webp 2800w, ../assets/art/lighthouse-4000.webp 4000w" sizes="100vw" alt="" width="5504" height="3072" loading="lazy" decoding="async" data-lamp="886,505" data-basis="1400,781"><span class="glowfield"></span><span class="lamp"></span></div>
+  <div class="im" aria-hidden="true"><img src="../assets/art/burst-1600.webp" srcset="../assets/art/burst-1600.webp 1600w, ../assets/art/burst-2800.webp 2800w, ../assets/art/burst-4000.webp 4000w" sizes="100vw" alt="" width="5504" height="3072" loading="lazy" decoding="async" data-lamp="698,386" data-basis="1400,781"><span class="glowfield"></span><span class="lamp"></span></div>
   <div class="inner wrap">
     <h2 class="h2 rv"><span class="ln">Leave the inference to us.</span></h2>
     <p class="sub rv d1">Get back to real work.</p>
@@ -547,51 +504,6 @@ stream <span class="p">=</span> client<span class="p">.</span>chat<span class="p
   });
   var t=document.getElementById('track');t.innerHTML+=t.innerHTML;
 
-  // hand-drawn ridge dividers: three pencil ranges + lake reflection, generated from a seed
-  (function(){
-    var W=1600,HZ=170,H=240;
-    function rng(s){s>>>=0;return function(){s=(s+0x6D2B79F5)>>>0;var t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
-    function f(v){return Math.round(v*10)/10}
-    function ridge(r,n,h0,h1,w0,w1){var pk=[],pts=[],i,x;
-      for(i=0;i<n;i++)pk.push({c:(i+.15+r()*.7)/n*(W+200)-100,h:h0+r()*(h1-h0),wl:w0+r()*(w1-w0),wr:w0+r()*(w1-w0),k:1.5+r()*.9});
-      for(x=-20;x<=W+20;x+=20){var h=0;pk.forEach(function(p){h=Math.max(h,p.h*Math.exp(-Math.pow(Math.abs(x-p.c)/(x<p.c?p.wl:p.wr),p.k)))});
-        h+=Math.sin(x*.05+pk[0].c)*1.1+(r()-.5)*1.4;pts.push([x,HZ-Math.max(1,h)])}
-      return pts}
-    function sm(p){var d='M'+f(p[0][0])+' '+f(p[0][1]),i;for(i=0;i<p.length-1;i++){var a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;
-      d+='C'+f(b[0]+(c[0]-a[0])/6)+' '+f(b[1]+(c[1]-a[1])/6)+' '+f(c[0]-(e[0]-b[0])/6)+' '+f(c[1]-(e[1]-b[1])/6)+' '+f(c[0])+' '+f(c[1])}return d}
-    function area(p){return sm(p)+'L'+(W+20)+' '+HZ+'L-20 '+HZ+'Z'}
-    function mir(p,k){return p.map(function(q){return[q[0],HZ+(HZ-q[1])*k+2]})}
-    function areaD(p){return sm(p)+'L'+(W+20)+' '+(HZ+1)+'L-20 '+(HZ+1)+'Z'}
-    function hz(r){var p=[],x;for(x=-20;x<=W+100;x+=80)p.push([x,HZ+(r()-.5)*1.6]);return sm(p)}
-    function rip(r,n){var d='',i;for(i=0;i<n;i++){var x=r()*W,y=HZ+10+r()*(H-HZ-16),L=18+r()*60;d+='M'+f(x)+' '+f(y)+'c'+f(L*.3)+' '+f(-1-r())+' '+f(L*.6)+' '+f(1+r())+' '+f(L)+' 0'}return d}
-    function bird(x,y,s){return '<path class="rb" d="M'+x+' '+y+'c'+f(2.6*s)+' '+f(-3.4*s)+' '+f(5.6*s)+' '+f(-3.2*s)+' '+f(8.6*s)+' '+f(-.4*s)+'c'+f(2.8*s)+' '+f(-3*s)+' '+f(5.8*s)+' '+f(-3.2*s)+' '+f(8.4*s)+' '+f(-.4*s)+'"/>'}
-    function lh(x){return '<g class="lh" transform="translate('+x+' '+(HZ-39)+') scale(1.26)"><circle class="glow" cx="8" cy="8" r="13" fill="url(#lampGlow)"/>'+
-      '<path d="M4.1 6.2 8 2.4l3.9 3.7z" fill="#1B2232"/><rect x="5.2" y="6.1" width="5.6" height="3.8" rx=".5" fill="#F2B25A" stroke="#1B2232" stroke-width=".9"/>'+
-      '<path d="M4.2 10.2l7.5-.1" stroke="#1B2232" stroke-width="1.2" stroke-linecap="round"/><path d="M5.4 10.4 4.2 31h7.6L10.6 10.4z" fill="#F7F3EA" stroke="#1B2232" stroke-width="1" stroke-linejoin="round"/>'+
-      '<path d="M5.1 16.6h5.9l.3 2.3H4.9z" fill="#3E8A7B"/><path d="M4.7 23.2h6.6l.2 2.1H4.6z" fill="#34508A" opacity=".85"/></g>'+
-      '<path class="lh-refl" d="M'+(x+5)+' '+(HZ+5)+'h9.6M'+(x+6)+' '+(HZ+11)+'h7.6M'+(x+7)+' '+(HZ+17)+'h5.6M'+(x+8)+' '+(HZ+24)+'h3.6"/>'}
-    var cfg={
-      a:{seed:11,b:[5,86,150,150,300],m:[7,44,96,90,200],fr:[9,12,40,60,150],lh:1010,birds:[[600,40,1.1],[634,54,.75]]},
-      b:{seed:29,b:[5,80,140,160,320],m:[6,40,90,100,220],fr:[8,10,36,70,170],birds:[[900,34,1],[934,46,.7],[880,52,.6]]},
-      c:{seed:47,b:[6,84,156,130,270],m:[7,46,100,80,190],fr:[10,10,38,60,140],lh:640,birds:[[1000,30,.9]]}
-    };
-    document.querySelectorAll('.ridge[data-v]').forEach(function(el){
-      var v=cfg[el.dataset.v],r=rng(v.seed),bk=ridge.apply(null,[r].concat(v.b)),md=ridge.apply(null,[r].concat(v.m)),fr=ridge.apply(null,[r].concat(v.fr));
-      var fr2=fr.map(function(p){return[p[0],p[1]+1+(r()-.5)*1.4]}),bk2=bk.map(function(p){return[p[0],p[1]+1.2+(r()-.5)*1.6]});
-      el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMax slice">'+
-        '<g class="pl pl-b"><path class="wash" d="'+area(bk)+'" fill="url(#gIndigo)"/><path class="wash" d="'+area(bk)+'" fill="url(#hatchIndigo)" mask="url(#fadeDown)"/>'+
-          '<path class="ln" pathLength="1" d="'+sm(bk)+'" stroke="#34508A" stroke-opacity=".5" stroke-width="1.2"/><path class="ln" pathLength="1" style="--dd:.3s" d="'+sm(bk2)+'" stroke="#34508A" stroke-opacity=".2" stroke-width=".9"/></g>'+
-        '<g class="pl pl-m"><path class="wash" style="--wd:1.25s" d="'+area(md)+'" fill="url(#gMid)"/><path class="ln" pathLength="1" style="--dd:.25s" d="'+sm(md)+'" stroke="#3F6F8E" stroke-opacity=".5" stroke-width="1.2"/></g>'+
-        '<g class="pl pl-f"><path class="wash" style="--wd:1.5s" d="'+area(fr)+'" fill="url(#gTeal)"/><path class="wash" style="--wd:1.5s" d="'+area(fr)+'" fill="url(#hatchTeal)" mask="url(#fadeDown)"/>'+
-          '<path class="ln" pathLength="1" style="--dd:.45s" d="'+sm(fr)+'" stroke="#3E8A7B" stroke-opacity=".78" stroke-width="1.4"/><path class="ln" pathLength="1" style="--dd:.7s" d="'+sm(fr2)+'" stroke="#3E8A7B" stroke-opacity=".3" stroke-width=".9"/></g>'+
-        '<g class="refl"><g mask="url(#stripes)"><path d="'+areaD(mir(md,.5))+'" fill="url(#gReflMid)"/><path d="'+areaD(mir(fr,.6))+'" fill="url(#gReflTeal)"/></g>'+
-          '<path d="'+rip(r,16)+'" stroke="#34508A" stroke-opacity=".22" stroke-width="1" stroke-linecap="round"/></g>'+
-        '<path class="ln hz" pathLength="1" style="--dd:.05s" d="'+hz(r)+'" stroke="#1B2232" stroke-opacity=".3" stroke-width="1.1"/>'+
-        (v.lh?lh(v.lh):'')+'<g class="rbirds">'+v.birds.map(function(b){return bird(b[0],b[1],b[2])}).join('')+'</g></svg>';
-    });
-  })();
-
-
   // counters
   function count(el){var k=el.dataset.count,t0=performance.now(),D=1500;
     function fmt(p){if(k==='1m'){var n=Math.round(1000*p);return n>=1000?'1M':n+'K'}if(k==='0'){return String(Math.round(100*(1-p)))}return String(Math.round(+k*p))}
@@ -599,7 +511,7 @@ stream <span class="p">=</span> client<span class="p">.</span>chat<span class="p
 
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;el.classList.add('in');io.unobserve(el);
     if(el.id==='hl'&&!reduce)el.querySelectorAll('[data-count]').forEach(count)}})},{rootMargin:'0px 0px -12% 0px'});
-  document.querySelectorAll('.rv,.draw,.ridge,#hl,#closing').forEach(function(el){io.observe(el)});
+  document.querySelectorAll('.rv,.draw,#hl,#closing').forEach(function(el){io.observe(el)});
   var termIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=document.querySelector('.pane.on pre');p&&p.classList.add('typed');termIO.disconnect()}})},{threshold:.4});
   termIO.observe(document.getElementById('term'));
 
@@ -614,7 +526,7 @@ stream <span class="p">=</span> client<span class="p">.</span>chat<span class="p
   document.querySelectorAll('[data-copy-pane]').forEach(function(b){b.addEventListener('click',function(){copy(document.querySelector('.pane.on pre').innerText.replace(/ /g,' '),b)})});
   document.querySelectorAll('.btn-ink').forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%')})});
 
-  // lamps sit on the painted lighthouses (object-fit: cover maths)
+  // lamps sit on the painted light points (object-fit: cover maths)
   function placeLamps(){document.querySelectorAll('img[data-lamp]').forEach(function(img){
     var box=img.parentElement,W=box.clientWidth,H=box.clientHeight,b=(img.dataset.basis||'1376,768').split(','),iw=+b[0],ih=+b[1],l=img.dataset.lamp.split(',');
     var pos=getComputedStyle(img).objectPosition.split(' '),px=parseFloat(pos[0])/100,py=parseFloat(pos[1])/100;if(isNaN(px))px=.5;if(isNaN(py))py=.5;
@@ -623,16 +535,15 @@ stream <span class="p">=</span> client<span class="p">.</span>chat<span class="p
   })}
   placeLamps();window.addEventListener('resize',placeLamps);
 
-  // scroll: nav, progress, hero parallax, art tiles opening, ridge parallax
+  // scroll: nav, progress, hero parallax, art tiles opening
   var nav=document.getElementById('nav'),bar=nav.querySelector('.progress'),plx=document.getElementById('plx'),hero=document.querySelector('.hero');
-  var opens=document.querySelectorAll('.art,.stage'),ridges=document.querySelectorAll('.ridge'),ticking=false;
+  var opens=document.querySelectorAll('.art,.stage'),ticking=false;
   function frame(){ticking=false;var y=scrollY,h=document.documentElement.scrollHeight-innerHeight,vh=innerHeight;
     nav.classList.toggle('scrolled',y>8);bar.style.setProperty('--p',h>0?Math.min(1,y/h):0);
     if(reduce)return;
     if(y<hero.offsetHeight+200)plx.style.transform='translate3d(0,'+(y*.2)+'px,0)';
     opens.forEach(function(el){var r=el.getBoundingClientRect();if(r.bottom<-100||r.top>vh+100)return;
       var p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.85)));el.style.setProperty('--p',p.toFixed(3))});
-    ridges.forEach(function(r){var b=r.getBoundingClientRect();if(b.bottom>-200&&b.top<vh+200)r.style.setProperty('--t',((b.top+b.height/2)/vh*2-1).toFixed(3))});
   }
   addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});frame();
   if(reduce)opens.forEach(function(el){el.style.setProperty('--p',1)});
