@@ -18,7 +18,7 @@
   --amber:#E2A04A;--amber-t:#A8691E;--amber-bg:rgba(226,160,74,.13);--ok:#3E8A7B;--err:#C2483F;--err-t:#B23B33;--link:#34508A;
   --pri:#1B2232;--pri-t:#F7F3EA;--pri-sh:0 10px 22px -14px rgba(27,34,50,.6);--sec:rgba(250,248,242,.6);
   --bar:#DDD7C8;--bar-h:#C3BBA8;--scrim:rgba(27,34,50,.2);--glass:rgba(244,241,232,.8);--sh:0 1px 2px rgba(27,34,50,.06);
-  --pop:0 40px 80px -36px rgba(27,34,50,.38);--grain:.4;--feat:#1C2742;
+  --pop:0 40px 80px -36px rgba(27,34,50,.38);--grain:.4;
   --sans:"Inter","NotoSC","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
   --display:"Inter","NotoSCD","NotoSC","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC",system-ui,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -31,7 +31,7 @@
   --amber-t:#F2B25A;--amber-bg:rgba(226,160,74,.14);--ok:#5DB3A0;--err:#E5675E;--err-t:#F0A29D;--link:#A3B6E2;
   --pri:#F3F0E8;--pri-t:#1B2232;--pri-sh:none;--sec:transparent;
   --bar:#28324C;--bar-h:#3A4566;--scrim:rgba(4,7,16,.55);--glass:rgba(16,22,42,.8);--sh:none;
-  --pop:0 40px 80px -30px rgba(0,0,0,.7);--grain:0;--feat:#1F2B4E;color-scheme:dark;
+  --pop:0 40px 80px -30px rgba(0,0,0,.7);--grain:0;color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -181,25 +181,30 @@ button{background:none;border:0;cursor:pointer}
 .pager{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:12.5px;color:var(--muted)}
 
 /* ---------- billing ---------- */
-.plan{display:grid;grid-template-columns:1fr 1.25fr;border:1px solid var(--line-2);border-radius:22px;background:var(--panel);box-shadow:var(--sh);overflow:hidden}
-.plan>div{padding:26px 28px}
-.plan>div+div{border-left:1px solid var(--line-2)}
-.plan .feat{--text:#F3F0E8;--sub:rgba(243,240,232,.72);--muted:rgba(243,240,232,.5);--line:rgba(243,240,232,.2);--line-3:rgba(243,240,232,.4);--pri:#F4F1E8;--pri-t:#1B2232;--pri-sh:none;--sec:transparent;--panel:rgba(243,240,232,.06);--amber-t:#F2B25A;--amber-bg:rgba(226,160,74,.16);
-  position:relative;background:var(--feat);color:var(--text);border-left:0}
-.plan .feat::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(closest-side,rgba(242,178,90,.22),transparent);pointer-events:none}
-.plan .name{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:18px;font-weight:600}
-.plan .price{margin-top:10px;font-size:34px;font-weight:600;letter-spacing:-.025em}
-.plan .price small{font-size:13px;font-weight:400;color:var(--muted);margin-left:4px;letter-spacing:0}
-.plan ul{list-style:none;margin:16px 0 22px;display:grid;gap:9px;font-size:13px;color:var(--sub)}
-.plan li{display:flex;gap:9px}
-.plan li::before{content:"";flex:none;width:12px;height:7px;margin-top:5px;border-left:1.5px solid var(--amber);border-bottom:1.5px solid var(--amber);transform:rotate(-45deg) scale(.8)}
-.plan .acts{display:flex;gap:8px}
-.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
-.wk{border:1px solid var(--line-2);border-radius:12px;padding:10px 12px;background:var(--bg)}
-.wk .k{font-size:11.5px;color:var(--muted)}
-.wk .v{margin-top:4px;font-size:13.5px}
-.wk.now{border-color:rgba(226,160,74,.55);background:var(--amber-bg)}
-.wk.next{opacity:.55}
+.sub-card{border:1px solid var(--line-2);border-radius:22px;background:var(--panel);box-shadow:var(--sh)}
+.sc-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px;border-bottom:1px solid var(--line-2)}
+.sc-name{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;font-family:var(--display);font-size:17px;font-weight:600}
+.sc-name span{font-family:var(--sans);font-size:13px;font-weight:400;color:var(--muted)}
+.sc-head .acts{display:flex;gap:8px}
+.sc-main{display:grid;grid-template-columns:1.35fr 1fr}
+.sc-main>div{padding:28px 26px 26px}
+.sc-main>div+div{border-left:1px solid var(--line-2)}
+.sc-main .k{font-size:13px;color:var(--sub)}
+.big{margin-top:6px;font-size:46px;font-weight:600;letter-spacing:-.035em;line-height:1.05}
+.big small{margin-left:8px;font-size:15px;font-weight:400;letter-spacing:0;color:var(--muted)}
+.meter{position:relative;height:8px;margin-top:22px;border-radius:8px;background:var(--track);overflow:hidden}
+.meter i{position:absolute;inset:0;border-radius:8px;background:linear-gradient(90deg,#E9B66C,var(--amber));transform-origin:0 50%;transform:scaleX(0);transition:transform 1.2s var(--ease) .15s}
+.view.on .meter i{transform:scaleX(var(--w))}
+.meter-foot{display:flex;justify-content:space-between;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.rcpt{display:grid;align-content:start;font-size:13.5px}
+.rcpt .row{display:flex;align-items:baseline;gap:8px;padding:9px 0}
+.rcpt .row span{color:var(--sub)}
+.rcpt .row i{flex:1;border-bottom:1px dotted var(--line-3);transform:translateY(-4px)}
+.rcpt .row b{font-weight:500}
+.rcpt .note{margin:-4px 0 6px;font-size:12px;color:var(--muted)}
+.rcpt .tot{margin-top:6px;padding-top:15px;border-top:1px solid var(--line)}
+.rcpt .tot span{color:var(--text);font-weight:500}
+.rcpt .tot b{font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--ok)}
 .packs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .pack{display:flex;flex-direction:column;gap:4px;padding:18px;border:1px solid var(--line);border-radius:18px;text-align:left;background:var(--sec);transition:border-color .2s,background .2s,transform .3s var(--ease)}
 .pack:hover{border-color:var(--line-3);background:var(--panel);transform:translateY(-1px)}
@@ -240,7 +245,7 @@ button{background:none;border:0;cursor:pointer}
 .x{width:30px;height:30px;border-radius:99px;color:var(--muted);display:grid;place-items:center}
 .x:hover{background:var(--hover);color:var(--text)}
 
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.bar i{transform:scaleX(var(--w))!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.bar i,.meter i{transform:scaleX(var(--w))!important}}
 @media (max-width:980px){
   .app{display:block}
   .side{position:sticky;z-index:30;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:6px 12px 0;border-right:0;border-bottom:1px solid var(--line-2);background:var(--glass);backdrop-filter:saturate(1.4) blur(18px);-webkit-backdrop-filter:saturate(1.4) blur(18px)}
@@ -254,11 +259,13 @@ button{background:none;border:0;cursor:pointer}
   .stats{grid-template-columns:repeat(2,1fr)}
   .stat:nth-child(3){padding-left:0;border-left:0}
   .stat:nth-child(n+3){border-top:1px solid var(--line-2)}
-  .two,.plan,.packs,.eps{grid-template-columns:1fr}
-  .weeks{grid-template-columns:repeat(2,1fr)}
+  .two,.sc-main,.packs,.eps{grid-template-columns:1fr}
+  .sc-head{flex-direction:column;align-items:flex-start;padding:18px 20px}.sc-main>div{padding:22px 20px}
+  .big{font-size:40px}
+  .stat:first-child .v small{display:block;margin:6px 0 0}
   .eps>div+div{border-left:0;border-top:1px solid var(--line-2)}
   .nav-a svg{display:none}
-  .plan>div+div{border-left:0;border-top:1px solid var(--line-2)}
+  .sc-main>div+div{border-left:0;border-top:1px solid var(--line-2)}
   .ph{flex-direction:column;align-items:flex-start}
 }
 </style>
@@ -288,8 +295,8 @@ button{background:none;border:0;cursor:pointer}
     <header class="top">
       <div class="crumb"><span>个人空间</span><span>/</span><b id="crumb">概览</b></div>
       <div class="r">
-        <span class="chip">余额 <b class="num">¥178.20</b></span>
-        <a class="btn btn-g" href="#billing">充值</a>
+        <span class="chip">本期剩余 <b class="num">¥135.50</b></span>
+        <a class="btn btn-g" href="#billing">续期</a>
         <button class="btn btn-w" data-open="create"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>创建密钥</button>
       </div>
     </header>
@@ -297,10 +304,10 @@ button{background:none;border:0;cursor:pointer}
     <div class="wrap">
       <!-- ============ 概览 ============ -->
       <section class="view" id="v-overview" data-title="概览">
-        <div class="ph"><div><h1>概览</h1><p>专业版 · 本周期 12 月 15 日 – 12 月 21 日，额度在 12 月 22 日 00:00 回满。</p></div></div>
+        <div class="ph"><div><h1>概览</h1><p>专业版 · 本期 12 月 15 日 – 2027 年 1 月 11 日，1 月 12 日 00:00 用量回满。</p></div></div>
         <div class="stats">
-          <div class="stat"><div class="k">本周剩余额度</div><div class="v num">¥48.20<small>/ ¥75.00</small></div><div class="bar"><i style="--w:.643"></i></div></div>
-          <div class="stat"><div class="k">余额包</div><div class="v num">¥130.00</div><div class="n">永不过期，本周额度用完后自动接上</div></div>
+          <div class="stat"><div class="k">本期剩余用量</div><div class="v num">¥135.50<small>/ ¥200.00</small></div><div class="bar"><i style="--w:.6775"></i></div><div class="n">付 ¥99 拿 ¥200，本期已省 ¥32.57</div></div>
+          <div class="stat"><div class="k">余额</div><div class="v num">¥130.00</div><div class="n">按官方价扣，套餐用完后自动接上</div></div>
           <div class="stat"><div class="k">今日调用</div><div class="v num">1,284<small>次</small></div><div class="n">成功率 99.6% · 并发峰值 4 / 5</div></div>
           <div class="stat"><div class="k">今日 Token</div><div class="v num">3.21M</div><div class="n">缓存命中 61%，省下 ¥4.12</div></div>
         </div>
@@ -320,13 +327,13 @@ button{background:none;border:0;cursor:pointer}
           </div>
         </div>
 
-        <div class="h2"><span>本周按模型</span></div>
+        <div class="h2"><span>本期按模型</span><span class="link">按各模型官方价计</span></div>
         <div class="tscroll"><table class="tbl">
           <thead><tr><th>模型</th><th class="r">调用</th><th class="r">输入</th><th class="r">缓存命中</th><th class="r">输出</th><th class="r">费用</th><th>占比</th></tr></thead>
           <tbody class="num">
-            <tr><td class="mono">deepseek-v4.1-flash</td><td class="r">5,912</td><td class="r">9.84M</td><td class="r">6.10M</td><td class="r">1.22M</td><td class="r">¥12.42</td><td><span class="share"><i style="--w:.46"></i></span></td></tr>
-            <tr><td class="mono">glm-5.3</td><td class="r">604</td><td class="r">0.71M</td><td class="r">0.38M</td><td class="r">0.12M</td><td class="r">¥9.08</td><td><span class="share"><i style="--w:.34"></i></span></td></tr>
-            <tr><td class="mono">glm-5.3-flash</td><td class="r">2,140</td><td class="r">2.96M</td><td class="r">1.52M</td><td class="r">0.41M</td><td class="r">¥5.30</td><td><span class="share"><i style="--w:.2"></i></span></td></tr>
+            <tr><td class="mono">deepseek-v4.1-flash</td><td class="r">14,230</td><td class="r">23.68M</td><td class="r">14.68M</td><td class="r">2.94M</td><td class="r">¥29.90</td><td><span class="share"><i style="--w:.46"></i></span></td></tr>
+            <tr><td class="mono">glm-5.3</td><td class="r">1,454</td><td class="r">1.71M</td><td class="r">0.91M</td><td class="r">0.29M</td><td class="r">¥21.85</td><td><span class="share"><i style="--w:.34"></i></span></td></tr>
+            <tr><td class="mono">glm-5.3-flash</td><td class="r">5,151</td><td class="r">7.12M</td><td class="r">3.66M</td><td class="r">0.99M</td><td class="r">¥12.75</td><td><span class="share"><i style="--w:.2"></i></span></td></tr>
           </tbody>
         </table></div>
 
@@ -373,32 +380,34 @@ button{background:none;border:0;cursor:pointer}
 
       <!-- ============ 套餐与余额 ============ -->
       <section class="view" id="v-billing" data-title="套餐与余额">
-        <div class="ph"><div><h1>套餐与余额</h1><p>套餐额度每周回满；本周额度用完后，自动使用余额包。不自动续费。</p></div></div>
-        <div class="plan">
-          <div class="feat">
-            <div class="name">专业版 <span class="pill a">使用中</span></div>
-            <div class="price num">¥99<small>/ 4 周</small></div>
-            <ul><li>每周回满 ¥75 额度</li><li>5 个并发请求，没有 5 小时限制</li><li>购买 24 小时内可全额退款</li></ul>
-            <div class="acts"><button class="btn btn-w">续期 4 周</button><button class="btn btn-g">升级到团队版</button></div>
+        <div class="ph"><div><h1>套餐与余额</h1><p>套餐用量按官方价计，每 4 周回满；用完后自动扣余额。不自动续费。</p></div></div>
+        <div class="sub-card">
+          <div class="sc-head">
+            <div class="sc-name">专业版<span class="num">¥99 / 4 周 · 2027 年 1 月 12 日到期 · 不自动续费</span></div>
+            <div class="acts"><button class="btn btn-g">升级到团队版</button><button class="btn btn-w">续期 4 周</button></div>
           </div>
-          <div>
-            <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--sub)"><span>本周额度</span><span class="num"><b style="color:var(--text);font-weight:500">¥26.80</b> 已用 / ¥75.00</span></div>
-            <div class="bar"><i style="--w:.357"></i></div>
-            <div style="margin-top:22px;font-size:13px;color:var(--sub)">本期 4 周 · 到期 2027 年 1 月 12 日</div>
-            <div class="weeks num">
-              <div class="wk"><div class="k">第 1 周</div><div class="v">¥75.00 已用</div></div>
-              <div class="wk"><div class="k">第 2 周</div><div class="v">¥61.40 已用</div></div>
-              <div class="wk now"><div class="k">第 3 周 · 本周</div><div class="v">¥26.80 已用</div></div>
-              <div class="wk next"><div class="k">第 4 周</div><div class="v">12 月 29 日回满</div></div>
+          <div class="sc-main">
+            <div>
+              <div class="k">本期剩余用量</div>
+              <div class="big num">¥135.50<small>/ ¥200.00</small></div>
+              <div class="meter"><i style="--w:.6775"></i></div>
+              <div class="meter-foot num"><span>已用 ¥64.50</span><span>1 月 12 日 00:00 回满</span></div>
+            </div>
+            <div class="rcpt num">
+              <div class="row"><span>你付了</span><i></i><b>¥99.00</b></div>
+              <div class="row"><span>拿到的用量</span><i></i><b>¥200.00</b></div>
+              <div class="note">按 DeepSeek 等模型的官方价计，约 2 倍</div>
+              <div class="row tot"><span>本期已省</span><i></i><b>¥32.57</b></div>
+              <div class="note">用了 ¥64.50 的量，实际只花了 ¥31.93</div>
             </div>
           </div>
         </div>
 
-        <div class="h2"><span>余额包</span><span class="link">永不过期，可与任何套餐叠加</span></div>
+        <div class="h2"><span>余额</span><span class="link">按官方价扣，永不过期</span></div>
         <div class="packs num">
-          <div class="pack bal"><span class="k">当前余额包</span><span class="v">¥130.00</span><span class="n">上次使用：12 月 14 日</span></div>
-          <button class="pack"><span class="k">¥19.9</span><span class="v">得 ¥50 额度</span><span class="n">所有模型，1M 上下文</span></button>
-          <button class="pack"><span class="k">¥49</span><span class="v">得 ¥130 额度</span><span class="n">更划算的一档</span></button>
+          <div class="pack bal"><span class="k">当前余额</span><span class="v">¥130.00</span><span class="n">套餐用完后自动接上</span></div>
+          <button class="pack"><span class="k">充值</span><span class="v">¥50</span><span class="n">所有模型，1M 上下文</span></button>
+          <button class="pack"><span class="k">充值</span><span class="v">¥100</span><span class="n">想多用，不如开专业版</span></button>
         </div>
 
         <div class="h2"><span>账单</span></div>
@@ -406,8 +415,8 @@ button{background:none;border:0;cursor:pointer}
           <thead><tr><th>日期</th><th>项目</th><th class="r">金额</th><th>支付方式</th><th>状态</th><th class="r">凭证</th></tr></thead>
           <tbody class="num">
             <tr><td>2026-12-15</td><td>专业版 · 4 周</td><td class="r">¥99.00</td><td class="sub">微信支付</td><td><span class="st">已支付</span></td><td class="r"><a class="link" href="#billing">下载</a></td></tr>
-            <tr><td>2026-12-01</td><td>余额包 · ¥130 额度</td><td class="r">¥49.00</td><td class="sub">支付宝</td><td><span class="st">已支付</span></td><td class="r"><a class="link" href="#billing">下载</a></td></tr>
-            <tr><td>2026-11-20</td><td>余额包 · ¥50 额度</td><td class="r">¥19.90</td><td class="sub">微信支付</td><td><span class="st">已支付</span></td><td class="r"><a class="link" href="#billing">下载</a></td></tr>
+            <tr><td>2026-12-01</td><td>余额充值</td><td class="r">¥100.00</td><td class="sub">支付宝</td><td><span class="st">已支付</span></td><td class="r"><a class="link" href="#billing">下载</a></td></tr>
+            <tr><td>2026-11-20</td><td>余额充值</td><td class="r">¥50.00</td><td class="sub">微信支付</td><td><span class="st">已支付</span></td><td class="r"><a class="link" href="#billing">下载</a></td></tr>
           </tbody>
         </table></div>
       </section>
